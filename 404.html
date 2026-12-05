@@ -429,17 +429,17 @@ select.filter-sel{background:var(--dark3);border:1px solid var(--border);border-
 .detail-back{display:flex;align-items:center;gap:8px;color:var(--dim);cursor:pointer;font-size:14px;padding:18px 32px;transition:color .2s;}@media (hover:hover){.detail-back:hover{color:var(--gold);}}
 .detail-main{display:grid;grid-template-columns:1fr 360px;gap:28px;padding:0 32px 60px;max-width:1400px;margin:0 auto;}
 .detail-main>div{min-width:0;}/* fix: stop the non-wrapping .gallery-thumbs row from forcing this column (and the whole page) wider than the phone screen */
-.gallery-main{width:100%;max-width:100%;height:380px;border-radius:14px;overflow:hidden;background:var(--dark3);position:relative;cursor:default;touch-action:pan-y;}
+.gallery-main{width:100%;max-width:100%;height:380px;border-radius:14px;overflow:hidden;background:var(--dark3);position:relative;cursor:zoom-in;touch-action:pan-y;}
 body.iq-mobile-nav .detail-main{grid-template-columns:1fr!important;}
 body.iq-mobile-nav .gallery-main{height:62vw;max-height:340px;}
 .lightbox-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.94);z-index:9999;align-items:center;justify-content:center;}
 .lightbox-overlay.open{display:flex;}
 .lightbox-overlay img{max-width:92%;max-height:88vh;object-fit:contain;border-radius:8px;}
 .lightbox-close{position:absolute;top:18px;left:18px;background:rgba(255,255,255,0.12);border:none;width:40px;height:40px;border-radius:50%;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;}
-.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.12);border:none;width:46px;height:46px;border-radius:50%;color:#fff;font-size:24px;cursor:pointer;}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(10,16,23,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(216,178,76,.55);width:46px;height:46px;padding:0;border-radius:50%;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}.lightbox-nav svg{display:block;pointer-events:none;}.lightbox-nav:active{background:rgba(216,178,76,.9);color:#0a1017;}
 .lightbox-nav.p{right:16px;}.lightbox-nav.n{left:16px;}
 .lightbox-counter{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;font-size:12px;background:rgba(255,255,255,0.12);padding:6px 16px;border-radius:20px;}
-@media(max-width:768px){.lightbox-nav{width:38px;height:38px;font-size:20px;}.lightbox-nav.p{right:8px;}.lightbox-nav.n{left:8px;}}
+@media(max-width:768px){.lightbox-nav{width:40px;height:40px;}.lightbox-nav.p{right:8px;}.lightbox-nav.n{left:8px;}}
 .gallery-main img{width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;opacity:0;transition:opacity .12s linear;will-change:opacity;}
 .gallery-main img.on{opacity:1;z-index:1;}
 .gal-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(10,16,23,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(216,178,76,.55);width:42px;height:42px;padding:0;border-radius:50%;cursor:pointer;z-index:4;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background .15s,transform .15s,border-color .15s;}
@@ -2227,8 +2227,8 @@ body.im-no-motion .im-reveal,body.im-no-motion :is(.post-section,.car-card,.deal
 <!-- LIGHTBOX -->
 <div class="lightbox-overlay" id="lightboxOverlay" onclick="if(event.target===this)closeLightbox()">
   <button class="lightbox-close" onclick="closeLightbox()"><span class="ico ico-cross"></span></button>
-  <button class="lightbox-nav p" onclick="lightboxSlide(1)">›</button>
-  <button class="lightbox-nav n" onclick="lightboxSlide(-1)">‹</button>
+  <button type="button" class="lightbox-nav p" aria-label="السابق" onclick="event.stopPropagation();lightboxSlide(-1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button type="button" class="lightbox-nav n" aria-label="التالي" onclick="event.stopPropagation();lightboxSlide(1)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <img id="lightboxImg" src="">
   <div class="lightbox-counter" id="lightboxCounter"></div>
 </div>
@@ -3642,7 +3642,7 @@ function openCarDetail(id,_skipPush){
   var carPath='/car/'+id+(iqCarSlug(car)?'-'+iqCarSlug(car):'');
   var shareUrl=iqFullPath(carPath);
   var galInner=imgs.length?
-    '<div class="gallery-main" id="galMain">'+imgs.map(function(img,i){return imGalImgHtml(img,i,carLabel);}).join('')+
+    '<div class="gallery-main" id="galMain" onclick="openLightbox()">'+imgs.map(function(img,i){return imGalImgHtml(img,i,carLabel);}).join('')+
     (imgs.length>1?'<button type="button" class="gal-btn p" aria-label="السابق" onclick="event.stopPropagation();galSlide(-1)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="gal-btn n" aria-label="التالي" onclick="event.stopPropagation();galSlide(1)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>':'')+
     '</div>':
     '<div class="card-no-img" style="border-radius:13px;height:380px;"><span class="ico ico-lg ico-car"></span></div>';
@@ -3790,7 +3790,11 @@ function showLightboxImg(i,imgs){
   document.getElementById('lightboxImg').src=imgs[i].dataset.full||imgs[i].dataset.o||imgs[i].src;
   document.getElementById('lightboxCounter').textContent=(i+1)+' / '+imgs.length;
   window['lbIdx']=i;
+  [1,-1].forEach(function(d){var n=imgs[(i+d+imgs.length)%imgs.length];if(n){var u=n.dataset.full||n.dataset.o||n.src;if(u){var pi=new Image();pi.decoding='async';pi.src=u;}}});
 }
+(function(){var o=document.getElementById('lightboxOverlay');if(!o)return;var x0=0,y0=0;
+o.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+o.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)lightboxSlide(dx<0?1:-1);},{passive:true});})();
 function lightboxSlide(d){
   var imgs=document.querySelectorAll('#galMain img');
   if(!imgs.length)return;
